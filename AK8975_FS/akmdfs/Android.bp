@@ -1,0 +1,35 @@
+// dmtd
+//#### AKM daemon ###############################################
+cc_binary {
+    name: "akmdfs",
+    local_include_dirs: ["AKFS_APIs_8975"],
+    srcs: [
+        "AKFS_APIs_8975/AKFS_AK8975.c",
+        "AKFS_APIs_8975/AKFS_AOC.c",
+        "AKFS_APIs_8975/AKFS_Device.c",
+        "AKFS_APIs_8975/AKFS_Direction.c",
+        "AKFS_APIs_8975/AKFS_VNorm.c",
+        "AK8975Driver.c",
+        "AKFS_APIs.c",
+        "AKFS_Disp.c",
+        "AKFS_FileIO.c",
+        "AKFS_Measure.c",
+        "main.c",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-unused-parameter",
+        "-DENABLE_AKMDEBUG=1",
+        "-DOUTPUT_STDOUT=1",
+        "-DDBG_LEVEL=2",
+    ],
+    static_executable: false,
+    shared_libs: [
+        "libc",
+        "libm",
+        "liblog",
+        "libutils",
+        "libcutils",
+    ],
+}
